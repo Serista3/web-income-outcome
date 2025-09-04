@@ -2,6 +2,16 @@
 import Table from "../components/Table.vue"
 import DateBlock from "@/components/DateBlock.vue";
 import Profile from "@/components/Profile.vue";
+import { ref } from "vue";
+
+const curData = ref(null);
+
+const getItemFromLocal = function(){
+  curData.value = JSON.parse(localStorage.getItem('data'))
+}
+
+getItemFromLocal()
+
 </script>
 
 <template>
@@ -11,7 +21,7 @@ import Profile from "@/components/Profile.vue";
         <Profile />
         <DateBlock />
       </div>
-      <Table />
+      <Table :curData="curData" />
     </div>
   </div>
 </template>
