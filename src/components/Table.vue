@@ -10,10 +10,37 @@ const props = defineProps({
 })
 
 const sumAllPrice = computed(() => {
-  return props.curData.reduce((cur, data, index) => {
+  return currentData.value.reduce((cur, data, index) => {
     return cur + (data[weekDays.value[index]].morning.price + data[weekDays.value[index]].afternoon.price + data[weekDays.value[index]].dinner.price)
   }, 0)
 })
+
+const showEditData = function(payload){
+  centerDialogVisible.value = true
+  reCurData.value = payload;
+  valueEditTitle.value = payload.dataItem[payload.duringTime].title;
+  valueEditPrice.value = payload.dataItem[payload.duringTime].price;
+}
+
+const handleEditData = function(){
+  centerDialogVisible.value = false
+  currentData.value.map((c, index) => {
+    if(weekDays.value[index] === reCurData.value.weekday) {
+      c[weekDays.value[index]][reCurData.value.duringTime].title = valueEditTitle.value;
+      c[weekDays.value[index]][reCurData.value.duringTime].price = valueEditPrice.value;
+      return c;
+    }else return c;
+  })
+
+  localStorage.setItem('data', JSON.stringify(currentData.value))
+}
+
+const currentData = ref(props.curData);
+const centerDialogVisible = ref(false);
+const reCurData = ref(null);
+
+const valueEditTitle = ref('');
+const valueEditPrice = ref(0);
 
 </script>
 
@@ -23,13 +50,39 @@ const sumAllPrice = computed(() => {
     <div v-for="(td, index) in timeDay" :key="index" class="row-data col-span-7">
       <h3 class="p-2 bg-[#424242] text-white">{{ td  }}</h3>
       <div class="all-data grid grid-cols-7">
-        <TableData v-for="(data, index) in curData" :key="index" :dataItem="data[`${weekDays[index]}`]" :weekday="td.toLowerCase()"/>
+        <TableData @openModalEditData="showEditData" v-for="(data, index) in currentData" :key="index" :dataItem="data[`${weekDays[index]}`]" :duringTime="td.toLowerCase()" :weekday="weekDays[index]" />
       </div>
     </div>
-    <div v-for="(data, index) in curData" class="sum-price p-2 text-[#424242] font-medium border-r border-t border-black" :id="`sum-price-${index}`">
+    <div v-for="(data, index) in currentData" class="sum-price p-2 text-[#424242] font-medium border-r border-t border-black" :id="`sum-price-${index}`">
       {{ data[weekDays[index]].morning.price + data[weekDays[index]].afternoon.price + data[weekDays[index]].dinner.price }} BAHT
     </div>
     <div class="sum-all-price col-span-7 p-2 bg-[#1447e6] text-white font-medium">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
+    <el-dialog
+        v-model="centerDialogVisible"
+        title="แก้ไขรายละเอียด"
+        width="500"
+        align-center
+      >
+        <div class="edit__data flex flex-col gap-4 items-center">
+          <div class="edit__data-group flex gap-2 items-center">
+            <div>หัวข้อ</div>
+            <el-input v-model="valueEditTitle" style="width: 240px" placeholder="ใส่หัวข้อ" />
+          </div>
+          <div class="edit__data-group flex gap-2 items-centers">
+            <div>ราคา</div>
+            <el-input-number v-model="valueEditPrice" :min="1" :max="10000" />
+          </div>
+        </div>
+        
+        <template #footer>
+          <div class="dialog-footer">
+            <el-button @click="centerDialogVisible = false">Cancel</el-button>
+            <el-button type="primary" @click="handleEditData">
+              Confirm
+            </el-button>
+          </div>
+        </template>
+      </el-dialog>
   </div>
 </template>
 
