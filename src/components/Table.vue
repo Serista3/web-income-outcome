@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue';
 import TableHead from './TableHead.vue';
 import TableData from './TableData.vue';
+
 const weekDays = ref(['MON', 'TUE', 'WED', 'THUR', 'FRI', 'SAT', 'SUN'])
 const timeDay = ref(["MORNING", "AFTERNOON", "DINNER"])
 
@@ -9,38 +10,43 @@ const props = defineProps({
   curData: Array,
 })
 
+const currentData = ref(props.curData);
+const centerDialogVisible = ref(false);
+const reCurData = ref(null);
+const modalEditData = ref([]);
+const addData = ref([]);
+
 const sumAllPrice = computed(() => {
-  return currentData.value.reduce((cur, data, index) => {
-    return cur + (data[weekDays.value[index]].morning.price + data[weekDays.value[index]].afternoon.price + data[weekDays.value[index]].dinner.price)
-  }, 0)
+  const allDuringTime = currentData.value.map((d, index) => d[weekDays.value[index]])
+  return allDuringTime.reduce((p, t) => p + calDailyExpensese(t.morning) + calDailyExpensese(t.afternoon) + calDailyExpensese(t.dinner), 0);
 })
+
+const calDailyExpensese = data => data.reduce((p, d) => p + d.price, 0) 
 
 const showEditData = function(payload){
   centerDialogVisible.value = true
   reCurData.value = payload;
-  valueEditTitle.value = payload.dataItem[payload.duringTime].title;
-  valueEditPrice.value = payload.dataItem[payload.duringTime].price;
+  modalEditData.value = payload.dataItem[payload.duringTime];
 }
 
-const handleEditData = function(){
+const closeEditData = function(){
+  centerDialogVisible.value = false
+  addData.value =[]
+}
+
+const processEditData = function(){
   centerDialogVisible.value = false
   currentData.value.map((c, index) => {
     if(weekDays.value[index] === reCurData.value.weekday) {
-      c[weekDays.value[index]][reCurData.value.duringTime].title = valueEditTitle.value;
-      c[weekDays.value[index]][reCurData.value.duringTime].price = valueEditPrice.value;
+      if(addData.value) modalEditData.value.push(...addData.value)
+      c[weekDays.value[index]][reCurData.value.duringTime] = modalEditData.value
       return c;
     }else return c;
   })
 
+  addData.value = []
   localStorage.setItem('data', JSON.stringify(currentData.value))
 }
-
-const currentData = ref(props.curData);
-const centerDialogVisible = ref(false);
-const reCurData = ref(null);
-
-const valueEditTitle = ref('');
-const valueEditPrice = ref(0);
 
 </script>
 
@@ -53,8 +59,8 @@ const valueEditPrice = ref(0);
         <TableData @openModalEditData="showEditData" v-for="(data, index) in currentData" :key="index" :dataItem="data[`${weekDays[index]}`]" :duringTime="td.toLowerCase()" :weekday="weekDays[index]" />
       </div>
     </div>
-    <div v-for="(data, index) in currentData" class="sum-price p-2 text-[#424242] font-medium border-r border-t border-black" :id="`sum-price-${index}`">
-      {{ data[weekDays[index]].morning.price + data[weekDays[index]].afternoon.price + data[weekDays[index]].dinner.price }} BAHT
+    <div v-for="(data, index) in currentData" class="sum-price not-last:border-r-0 p-2 text-[#424242] font-medium border-r border-t border-black">
+      {{ calDailyExpensese(data[weekDays[index]].morning) + calDailyExpensese(data[weekDays[index]].afternoon) + calDailyExpensese(data[weekDays[index]].dinner) }} BAHT
     </div>
     <div class="sum-all-price col-span-7 p-2 bg-[#1447e6] text-white font-medium">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
     <el-dialog
@@ -63,31 +69,38 @@ const valueEditPrice = ref(0);
         width="500"
         align-center
       >
-        <div class="edit__data flex flex-col gap-4 items-center">
-          <div class="edit__data-group flex gap-2 items-center">
-            <div>หัวข้อ</div>
-            <el-input v-model="valueEditTitle" style="width: 240px" placeholder="ใส่หัวข้อ" />
-          </div>
-          <div class="edit__data-group flex gap-2 items-centers">
-            <div>ราคา</div>
-            <el-input-number v-model="valueEditPrice" :min="1" :max="10000" />
-          </div>
+      <div v-for="m in modalEditData" class="edit__data flex flex-col gap-4 items-center mb-6">
+        <div class="edit__data-group flex gap-2 items-center">
+          <div>หัวข้อ</div>
+          <el-input v-model="m.title" style="width: 240px" placeholder="ใส่หัวข้อ" />
         </div>
-        
-        <template #footer>
-          <div class="dialog-footer">
-            <el-button @click="centerDialogVisible = false">Cancel</el-button>
-            <el-button type="primary" @click="handleEditData">
-              Confirm
-            </el-button>
-          </div>
-        </template>
+        <div class="edit__data-group flex gap-2 items-centers">
+          <div>ราคา</div>
+          <el-input-number v-model="m.price" :min="0" :max="10000" />
+        </div>
+      </div>
+      <div v-for="newdata in addData" class="add__data flex flex-col gap-4 items-center mb-6">
+        <div class="edit__data-group flex gap-2 items-center">
+          <div>หัวข้อ</div>
+          <el-input v-model="newdata.title" style="width: 240px" placeholder="ใส่หัวข้อ" />
+        </div>
+        <div class="edit__data-group flex gap-2 items-centers">
+          <div>ราคา</div>
+          <el-input-number v-model="newdata.price" :min="0" :max="10000" />
+        </div>
+      </div>
+      <el-button type="primary" @click="addData.push({title: '', price: 0})">เพิ่มรายการ</el-button>
+      <template #footer>
+        <div class="dialog-footer">
+          <el-button @click="closeEditData">Cancel</el-button>
+          <el-button type="primary" @click="processEditData">
+            Confirm
+          </el-button>
+        </div>
+      </template>
       </el-dialog>
   </div>
 </template>
 
 <style scoped>
-#sum-price-6 {
-  border-right: none;
-}
 </style>

@@ -1,114 +1,156 @@
 [
   {
     "MON": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "TUE": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "WED": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "THUR": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "FRI": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "SAT": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   },
   {
     "SUN": {
-      "morning": {
-        "title" : "ข้าวมันไก่",
-        "price" : 50
-      },
-      "afternoon": {
-        "title" : "ข้าวไก่ทอด",
-        "price" : 40
-      },
-      "dinner": {
-        "title" : "ก๋วยเตี๋ยว",
-        "price" : 35
-      }
+      "morning": [
+        {
+          "title": "ข้าวมันไก่",
+          "price": 50
+        }
+      ],
+      "afternoon": [
+        {
+          "title": "ข้าวไก่ทอด",
+          "price": 40
+        }
+      ],
+      "dinner": [
+        {
+          "title": "ก๋วยเตี๋ยว",
+          "price": 35
+        }
+      ]
     }
   }
 ]

@@ -1,8 +1,8 @@
 <script setup>
 import dayjs from 'dayjs';
 import { ref, onMounted, onUnmounted} from 'vue'
-const dateNow = ref(dayjs().format('HH:mm:ss A'))
 
+const dateNow = ref(dayjs().format('HH:mm:ss A'))
 let interval = null;
 
 onMounted(() => {

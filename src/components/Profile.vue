@@ -7,8 +7,12 @@
     >
     <div class="profile-detail">
       <h2 class="profile-user text-4xl mb-4">serista</h2>
-      <p class="profile-des">Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe eveniet numquam cupiditate magni, ullam libero temporibus delectus pariatur deleniti eum. Alias laboriosam iure accusamus reprehenderit. Ipsam veritatis tempore natus possimus!</p>
+      <ul class="profile-list flex flex-col gap-2">
+        <li class="uppercase">goal&nbsp;/&nbsp;week&nbsp;:&nbsp;</li>
+        <li class="uppercase">goal&nbsp;/&nbsp;month&nbsp;:&nbsp;</li>
+        <li class="uppercase">receive&nbsp;:&nbsp;</li>
+        <li class="uppercase">remaining&nbsp;:&nbsp;</li>
+      </ul>
     </div>
-    
   </div>
 </template>
