@@ -1,7 +1,8 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, toRaw } from 'vue';
 import TableHead from './TableHead.vue';
 import TableData from './TableData.vue';
+import { PhTrash } from "@phosphor-icons/vue";
 
 const weekDays = ref(['MON', 'TUE', 'WED', 'THUR', 'FRI', 'SAT', 'SUN'])
 const timeDay = ref(["MORNING", "AFTERNOON", "DINNER"])
@@ -25,17 +26,16 @@ const calDailyExpensese = data => data.reduce((p, d) => p + d.price, 0)
 
 const showEditData = function(payload){
   centerDialogVisible.value = true
-  reCurData.value = payload;
-  modalEditData.value = payload.dataItem[payload.duringTime];
+  reCurData.value = structuredClone({dataItem : toRaw(payload.dataItem), duringTime : payload.duringTime, weekday : payload.weekday});
+  modalEditData.value = structuredClone(toRaw(payload.dataItem[payload.duringTime]));
+  addData.value = []
 }
 
 const closeEditData = function(){
   centerDialogVisible.value = false
-  addData.value =[]
 }
 
 const processEditData = function(){
-  centerDialogVisible.value = false
   currentData.value.map((c, index) => {
     if(weekDays.value[index] === reCurData.value.weekday) {
       if(addData.value) modalEditData.value.push(...addData.value)
@@ -44,32 +44,40 @@ const processEditData = function(){
     }else return c;
   })
 
-  addData.value = []
   localStorage.setItem('data', JSON.stringify(currentData.value))
+  centerDialogVisible.value = false
+}
+
+const processDeleteData = function(num){
+  modalEditData.value.splice(num, 1)
+}
+
+const processDeleteNewData = function(num){
+  addData.value.splice(num, 1)
 }
 
 </script>
 
 <template>
-  <div class="table-income w-full grid grid-cols-7 text-center border border-gray-300 rounded-md bg-white overflow-hidden shadow-xl text-[#424242]">
+  <div class="table-income w-full grid grid-cols-7 text-center rounded-md text-[#424242]">
     <TableHead v-for="(wd, index) in weekDays" :key="index" :weekday="wd" />
     <div v-for="(td, index) in timeDay" :key="index" class="row-data col-span-7">
-      <h3 class="p-2 bg-[#424242] text-white">{{ td  }}</h3>
+      <h3 class="p-2 bg-[#424242] text-white my-2 rounded-md shadow-lg">{{ td  }}</h3>
       <div class="all-data grid grid-cols-7">
         <TableData @openModalEditData="showEditData" v-for="(data, index) in currentData" :key="index" :dataItem="data[`${weekDays[index]}`]" :duringTime="td.toLowerCase()" :weekday="weekDays[index]" />
       </div>
     </div>
-    <div v-for="(data, index) in currentData" class="sum-price not-last:border-r-0 p-2 text-[#424242] font-medium border-r border-t border-black">
+    <div v-for="(data, index) in currentData" class="sum-price shadow-lg not-last:border-r-0 p-2 text-blue-700  bg-white font-medium my-2 rounded-md not-last:mr-2" :id="`sum-price-${index}`">
       {{ calDailyExpensese(data[weekDays[index]].morning) + calDailyExpensese(data[weekDays[index]].afternoon) + calDailyExpensese(data[weekDays[index]].dinner) }} BAHT
     </div>
-    <div class="sum-all-price col-span-7 p-2 bg-[#1447e6] text-white font-medium">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
+    <div class="sum-all-price col-span-7 rounded-md p-2 bg-[#1447e6] shadow-lg text-white font-medium">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
     <el-dialog
         v-model="centerDialogVisible"
         title="แก้ไขรายละเอียด"
         width="500"
         align-center
       >
-      <div v-for="m in modalEditData" class="edit__data flex flex-col gap-4 items-center mb-6">
+      <div v-for="(m, index) in modalEditData" class="edit__data flex flex-col gap-4 items-center mb-6">
         <div class="edit__data-group flex gap-2 items-center">
           <div>หัวข้อ</div>
           <el-input v-model="m.title" style="width: 240px" placeholder="ใส่หัวข้อ" />
@@ -77,9 +85,10 @@ const processEditData = function(){
         <div class="edit__data-group flex gap-2 items-centers">
           <div>ราคา</div>
           <el-input-number v-model="m.price" :min="0" :max="10000" />
+          <PhTrash v-if="index >= 1" :size="32" class="text-[#e10505] cursor-pointer" @click="processDeleteData(index)" />
         </div>
       </div>
-      <div v-for="newdata in addData" class="add__data flex flex-col gap-4 items-center mb-6">
+      <div v-for="(newdata, index) in addData" class="add__data flex flex-col gap-4 items-center mb-6">
         <div class="edit__data-group flex gap-2 items-center">
           <div>หัวข้อ</div>
           <el-input v-model="newdata.title" style="width: 240px" placeholder="ใส่หัวข้อ" />
@@ -87,6 +96,7 @@ const processEditData = function(){
         <div class="edit__data-group flex gap-2 items-centers">
           <div>ราคา</div>
           <el-input-number v-model="newdata.price" :min="0" :max="10000" />
+          <PhTrash :size="32" class="text-[#e10505] cursor-pointer" @click="processDeleteNewData(index)" />
         </div>
       </div>
       <el-button type="primary" @click="addData.push({title: '', price: 0})">เพิ่มรายการ</el-button>
@@ -103,4 +113,9 @@ const processEditData = function(){
 </template>
 
 <style scoped>
+
+.head-week_day:nth-child(7), #sum-price-6 {
+  margin-right: 0;
+}
+
 </style>

@@ -16,7 +16,7 @@ const sendEvent = function() {
 
 </script>
 <template>
-  <div class="data-cell not-last:border-r cursor-pointer hover:bg-gray-200 transition-all relative" @mouseenter="isEnter = true" @mouseleave="isEnter = false" @click="sendEvent" >
+  <div class="data-cell flex flex-col justify-center not-last:mr-2 text-blue-700 rounded-md shadow-lg cursor-pointer bg-white hover:bg-gray-200 transition-all relative" @mouseenter="isEnter = true" @mouseleave="isEnter = false" @click="sendEvent" >
     <div v-for="data in props.dataItem[props.duringTime]" class="data-item py-[.7rem] px-[1rem]">
       <div>{{ data.title ? data.title : '' }} </div>
       <div>{{ data.price ? `${data.price} BAHT` : ''}} </div>

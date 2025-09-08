@@ -15,7 +15,7 @@ getItemFromLocal()
 </script>
 
 <template>
-  <div class="home-page py-[6rem] w-full flex justify-center items-center relative text-[#fff] bg-gradient-to-r from-blue-700 to-blue-400">
+  <div class="home-page py-[7rem] w-full flex justify-center items-center relative text-[#fff] bg-gradient-to-r from-blue-600 to-blue-400">
     <div class="flex flex-col gap-10 justify-center items-center w-6xl">
       <div class="header flex justify-between items-center gap-20">
         <Profile />

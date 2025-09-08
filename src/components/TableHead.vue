@@ -9,11 +9,8 @@ const props = defineProps(
 </script>
 
 <template>
-  <div class="head-week_day p-2 text-white font-medium bg-[#1447e6]">{{ props.weekday }}</div>
+  <div class="head-week_day p-2 not-last:mr-2 rounded-md shadow-lg text-white font-medium bg-[#1447e6]">{{ props.weekday }}</div>
 </template>
 
 <style scoped>
-  .head-week_day:not(:nth-child(7)) {
-    border-right-width: 1px;
-  }
 </style>
