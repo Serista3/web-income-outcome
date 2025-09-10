@@ -1,1 +1,5 @@
 @import "tailwindcss";
+
+:root {
+  --el-text-color-regular: oklch(27.8% 0.033 256.848) !important;
+}

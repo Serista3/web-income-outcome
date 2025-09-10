@@ -62,15 +62,15 @@ const processDeleteNewData = function(num){
   <div class="table-income w-full grid grid-cols-7 text-center rounded-md text-[#424242]">
     <TableHead v-for="(wd, index) in weekDays" :key="index" :weekday="wd" />
     <div v-for="(td, index) in timeDay" :key="index" class="row-data col-span-7">
-      <h3 class="p-2 bg-[#424242] text-white my-2 rounded-md shadow-lg">{{ td  }}</h3>
+      <h3 class="p-2 bg-gray-700 text-white font-semibold my-2 rounded-md shadow-lg">{{ td  }}</h3>
       <div class="all-data grid grid-cols-7">
         <TableData @openModalEditData="showEditData" v-for="(data, index) in currentData" :key="index" :dataItem="data[`${weekDays[index]}`]" :duringTime="td.toLowerCase()" :weekday="weekDays[index]" />
       </div>
     </div>
-    <div v-for="(data, index) in currentData" class="sum-price shadow-lg not-last:border-r-0 p-2 text-blue-700  bg-white font-medium my-2 rounded-md not-last:mr-2" :id="`sum-price-${index}`">
+    <div v-for="(data, index) in currentData" class="sum-price shadow-lg not-last:border-r-0 p-2 text-gray-700  bg-white font-semibold my-2 rounded-md not-last:mr-2" :id="`sum-price-${index}`">
       {{ calDailyExpensese(data[weekDays[index]].morning) + calDailyExpensese(data[weekDays[index]].afternoon) + calDailyExpensese(data[weekDays[index]].dinner) }} BAHT
     </div>
-    <div class="sum-all-price col-span-7 rounded-md p-2 bg-[#1447e6] shadow-lg text-white font-medium">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
+    <div class="sum-all-price col-span-7 rounded-md p-2 bg-red-600 shadow-lg text-white font-semibold">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
     <el-dialog
         v-model="centerDialogVisible"
         title="แก้ไขรายละเอียด"
@@ -116,6 +116,13 @@ const processDeleteNewData = function(num){
 
 .head-week_day:nth-child(7), #sum-price-6 {
   margin-right: 0;
+}
+
+.el-button--primary {
+  --el-button-bg-color: oklch(64.6% 0.222 41.116) !important;
+  --el-button-border-color: oklch(64.6% 0.222 41.116) !important;
+  --el-button-active-color: oklch(55.3% 0.195 38.402) !important;
+  --el-button-hover-bg-color: oklch(55.3% 0.195 38.402) !important;
 }
 
 </style>
