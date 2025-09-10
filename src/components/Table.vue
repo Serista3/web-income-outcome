@@ -3,9 +3,7 @@ import { ref, computed, toRaw } from 'vue';
 import TableHead from './TableHead.vue';
 import TableData from './TableData.vue';
 import { PhTrash } from "@phosphor-icons/vue";
-
-const weekDays = ref(['MON', 'TUE', 'WED', 'THUR', 'FRI', 'SAT', 'SUN'])
-const timeDay = ref(["MORNING", "AFTERNOON", "DINNER"])
+import { weekDays, timeDay } from '@/composables/initData';
 
 const props = defineProps({
   curData: Array,
