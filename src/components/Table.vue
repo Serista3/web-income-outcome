@@ -119,10 +119,10 @@ const processDeleteNewData = function(num){
 }
 
 .el-button--primary {
-  --el-button-bg-color: oklch(64.6% 0.222 41.116) !important;
-  --el-button-border-color: oklch(64.6% 0.222 41.116) !important;
-  --el-button-active-color: oklch(55.3% 0.195 38.402) !important;
-  --el-button-hover-bg-color: oklch(55.3% 0.195 38.402) !important;
+  --el-button-bg-color: oklch(72.3% 0.219 149.579) !important;
+  --el-button-border-color: oklch(72.3% 0.219 149.579) !important;
+  --el-button-active-color: oklch(65.3% 0.219 149.579) !important;
+  --el-button-hover-bg-color: oklch(65.3% 0.219 149.579) !important;
 }
 
 </style>
