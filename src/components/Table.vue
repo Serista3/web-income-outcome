@@ -1,9 +1,10 @@
 <script setup>
-import { ref, computed, toRaw } from 'vue';
+import { ref, toRaw } from 'vue';
 import TableHead from './TableHead.vue';
 import TableData from './TableData.vue';
 import { PhTrash } from "@phosphor-icons/vue";
 import { weekDays, timeDay } from '@/composables/initData';
+import { sumAllPrice, calDailyExpensese } from '@/composables/calCulateData';
 
 const props = defineProps({
   curData: Array,
@@ -14,13 +15,6 @@ const centerDialogVisible = ref(false);
 const reCurData = ref(null);
 const modalEditData = ref([]);
 const addData = ref([]);
-
-const sumAllPrice = computed(() => {
-  const allDuringTime = currentData.value.map((d, index) => d[weekDays.value[index]])
-  return allDuringTime.reduce((p, t) => p + calDailyExpensese(t.morning) + calDailyExpensese(t.afternoon) + calDailyExpensese(t.dinner), 0);
-})
-
-const calDailyExpensese = data => data.reduce((p, d) => p + d.price, 0) 
 
 const showEditData = function(payload){
   centerDialogVisible.value = true
@@ -68,7 +62,7 @@ const processDeleteNewData = function(num){
     <div v-for="(data, index) in currentData" class="sum-price shadow-lg not-last:border-r-0 p-2 text-gray-700  bg-white font-semibold my-2 rounded-md not-last:mr-2" :id="`sum-price-${index}`">
       {{ calDailyExpensese(data[weekDays[index]].morning) + calDailyExpensese(data[weekDays[index]].afternoon) + calDailyExpensese(data[weekDays[index]].dinner) }} BAHT
     </div>
-    <div class="sum-all-price col-span-7 rounded-md p-2 bg-red-600 shadow-lg text-white font-semibold">WEEKLY TOTAL : {{ sumAllPrice }} BAHT</div>
+    <div class="sum-all-price col-span-7 rounded-md p-2 bg-red-600 shadow-lg text-white font-semibold">WEEKLY TOTAL : {{ sumAllPrice(currentData, weekDays) }} BAHT</div>
     <el-dialog
         v-model="centerDialogVisible"
         title="แก้ไขรายละเอียด"

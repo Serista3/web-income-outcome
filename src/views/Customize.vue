@@ -3,15 +3,10 @@ import GroupForm from '@/components/GroupForm.vue';
 import AvatarBorder from '@/components/AvatarBorder.vue';
 import { ref } from 'vue'
 import { useRouter } from 'vue-router';
+import { getCustomizeData } from '@/composables/initData';
 
 const router = useRouter();
-const curCustomData = ref(null)
-
-const getCustomizeData = function(){
-  curCustomData.value = JSON.parse(localStorage.getItem('customizeData'))
-}
-
-getCustomizeData()
+const curCustomData = ref(getCustomizeData())
 
 const myname = ref(curCustomData.value.myname ? curCustomData.value.myname : '');
 const urlImg = ref(curCustomData.value.urlImg ? curCustomData.value.urlImg : '');

@@ -1,25 +1,13 @@
 <script setup>
 import AvatarBorder from './AvatarBorder.vue';
-import { weekDays } from '@/composables/initData';
-import { ref, computed } from 'vue';
+import { weekDays, getCustomizeData } from '@/composables/initData';
+import { sumAllPrice } from '@/composables/calCulateData';
+import { ref } from 'vue';
 
-const profileData = ref(null)
-const getProfileData = function(){
-  profileData.value = JSON.parse(localStorage.getItem('customizeData'));
-}
-
-getProfileData()
-
+const profileData = ref(getCustomizeData())
 const props = defineProps({
   curData: Array,
 })
-
-const sumAllPrice = computed(() => {
-  const allDuringTime = props.curData.map((d, index) => d[weekDays.value[index]])
-  return allDuringTime.reduce((p, t) => p + calDailyExpensese(t.morning) + calDailyExpensese(t.afternoon) + calDailyExpensese(t.dinner), 0);
-})
-
-const calDailyExpensese = data => data.reduce((p, d) => p + d.price, 0) 
 
 </script>
 
@@ -39,7 +27,7 @@ const calDailyExpensese = data => data.reduce((p, d) => p + d.price, 0)
       <ul class="profile-list flex flex-col gap-2">
         <li class="uppercase font-semibold">budget&nbsp;goal&nbsp;:&nbsp;<span class="font-normal">{{ profileData.budgetGoal }}&nbsp;BAHT</span></li>
         <li class="uppercase font-semibold">receive&nbsp;:&nbsp;<span class="font-normal">{{ profileData.receive }}&nbsp;BAHT</span></li>
-        <li class="uppercase font-semibold">remaining&nbsp;:&nbsp;<span class="font-normal">{{ profileData.receive - sumAllPrice }}&nbsp;BAHT</span></li>
+        <li class="uppercase font-semibold">remaining&nbsp;:&nbsp;<span class="font-normal">{{ profileData.receive - sumAllPrice(props.curData, weekDays)}}&nbsp;BAHT</span></li>
       </ul>
     </div>
   </div>
