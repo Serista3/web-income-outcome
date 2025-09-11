@@ -28,7 +28,7 @@ const saveCustomizeData = function(){
 
 <template>
   <div class="customize-page py-[7rem] w-full flex flex-col justify-center items-center relative text-[#fff] bg-gradient-to-r from-green-300 to-orange-500">
-    <h1 class="text-6xl uppercase text-center font-semibold mb-14">customize</h1>
+    <h1 class="text-4xl uppercase text-center font-semibold mb-14">customize</h1>
     <div class="customize w-xl flex flex-col gap-4 items-center justify-center">
       <form class="customize-img flex flex-col items-center gap-4 w-full">
         <div class="customize-container-img relative max-w-[15rem]">
@@ -40,10 +40,11 @@ const saveCustomizeData = function(){
           <div v-else class="rounded-[50%] max-w-[15rem] w-[15rem] h-[15rem] shadow-lg object-cover object-center bg-white"></div>
           <AvatarBorder />
         </div>
-        <GroupForm @sendEvent="payload => myname = payload" title="Name:" objectTive="yourName" type="text" placeHolder="enter your name." :curCustomData="curCustomData.myname" />
-        <GroupForm @sendEvent="payload => urlImg = payload" title="Change image:" objectTive="uploadFile" type="text" placeHolder="upload file image here." :curCustomData="curCustomData.urlImg" />
-        <GroupForm @sendEvent="payload => budgetGoal = Number(payload)" title="budget goal:" objectTive="goal" type="number" placeHolder="enter your budget goal." :min="Number(1)" :curCustomData="curCustomData.budgetGoal" />
-        <GroupForm @sendEvent="payload => receive = Number(payload)" title="receive:" objectTive="recive" type="number" placeHolder="enter your receive." :min="Number(0)" :curCustomData="curCustomData.receive" />
+        <!-- :modelValue="myname" @update:modelValue="myname = $event" -->
+        <GroupForm v-model="myname" title="Name:" objectTive="yourName" type="text" placeHolder="enter your name." />
+        <GroupForm v-model="urlImg" title="Change image:" objectTive="uploadFile" type="text" placeHolder="upload file image here." />
+        <GroupForm v-model="budgetGoal" title="budget goal:" objectTive="goal" type="number" placeHolder="enter your budget goal." :min="1" />
+        <GroupForm v-model="receive" title="receive:" objectTive="recive" type="number" placeHolder="enter your receive." :min="0" />
       </form>
       <button type="submit" @click="saveCustomizeData" class="uppercase mt-8 px-4 py-2 font-semibold bg-green-500 text-white cursor-pointer rounded-[30px] hover:bg-green-600">save</button>
     </div>
