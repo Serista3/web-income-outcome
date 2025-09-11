@@ -41,7 +41,7 @@ const saveCustomizeData = function(){
         <GroupForm v-model="budgetGoal" title="budget goal:" objectTive="goal" type="number" placeHolder="enter your budget goal." :min="1" />
         <GroupForm v-model="receive" title="receive:" objectTive="recive" type="number" placeHolder="enter your receive." :min="0" />
       </form>
-      <button type="submit" @click="saveCustomizeData" class="uppercase mt-8 px-4 py-2 font-semibold bg-green-500 text-white cursor-pointer rounded-[30px] hover:bg-green-600">save</button>
+      <button type="submit" @click="saveCustomizeData" class="uppercase mt-8 px-8 py-2 font-semibold bg-green-500 text-white cursor-pointer rounded-[30px] hover:bg-green-600">save</button>
     </div>
     <router-link to="/" class="customize uppercase absolute right-10 top-10 text-green-600 bg-white transition-all hover:bg-gray-200 py-2 px-4 rounded-[30px] font-semibold">Back to home</router-link>
   </div>

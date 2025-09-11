@@ -87,14 +87,14 @@ const processDeleteNewData = function(num){
         <div class="edit__data-group flex gap-2 items-centers">
           <div>ราคา</div>
           <el-input-number v-model="newdata.price" :min="0" :max="10000" />
-          <PhTrash :size="32" class="text-[#e10505] cursor-pointer" @click="processDeleteNewData(index)" />
+          <PhTrash :size="26" class="text-[#e10505] cursor-pointer" @click="processDeleteNewData(index)" />
         </div>
       </div>
-      <el-button type="primary" @click="addData.push({title: '', price: 0})">เพิ่มรายการ</el-button>
+      <el-button type="success" @click="addData.push({title: '', price: 0})" round>เพิ่มรายการ</el-button>
       <template #footer>
         <div class="dialog-footer">
-          <el-button @click="closeEditData">Cancel</el-button>
-          <el-button type="primary" @click="processEditData">
+          <el-button @click="closeEditData" type="warning" round>Cancel</el-button>
+          <el-button type="success" @click="processEditData" round>
             Confirm
           </el-button>
         </div>
@@ -109,11 +109,18 @@ const processDeleteNewData = function(num){
   margin-right: 0;
 }
 
-.el-button--primary {
+.el-button--success {
   --el-button-bg-color: oklch(72.3% 0.219 149.579) !important;
   --el-button-border-color: oklch(72.3% 0.219 149.579) !important;
   --el-button-active-color: oklch(65.3% 0.219 149.579) !important;
   --el-button-hover-bg-color: oklch(65.3% 0.219 149.579) !important;
+}
+
+.el-button--warning {
+  --el-button-bg-color: oklch(75% 0.183 55.934) !important;
+  --el-button-border-color: oklch(75% 0.183 55.934) !important;
+  --el-button-active-color: oklch(65% 0.183 55.934) !important;
+  --el-button-hover-bg-color: oklch(65% 0.183 55.934) !important;
 }
 
 </style>

@@ -2,6 +2,7 @@
 
 :root {
   --el-text-color-regular: oklch(27.8% 0.033 256.848) !important;
+  --el-color-primary: oklch(62.7% 0.194 149.214) !important;
 }
 
 body {
