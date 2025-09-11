@@ -3,3 +3,7 @@
 :root {
   --el-text-color-regular: oklch(27.8% 0.033 256.848) !important;
 }
+
+body {
+  @apply bg-gradient-to-r from-green-300 to-orange-500;
+}

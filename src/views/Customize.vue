@@ -3,10 +3,10 @@ import GroupForm from '@/components/GroupForm.vue';
 import AvatarBorder from '@/components/AvatarBorder.vue';
 import { ref } from 'vue'
 import { useRouter } from 'vue-router';
-import { getCustomizeData } from '@/composables/initData';
+import { getCustomizeData, initProfileData } from '@/composables/initData';
 
 const router = useRouter();
-const curCustomData = ref(getCustomizeData())
+const curCustomData = ref(getCustomizeData() ?? initProfileData)
 
 const myname = ref(curCustomData.value.myname ? curCustomData.value.myname : '');
 const urlImg = ref(curCustomData.value.urlImg ? curCustomData.value.urlImg : '');
@@ -22,7 +22,7 @@ const saveCustomizeData = function(){
 </script>
 
 <template>
-  <div class="customize-page py-[7rem] w-full flex flex-col justify-center items-center relative text-[#fff] bg-gradient-to-r from-green-300 to-orange-500">
+  <div class="customize-page py-[7rem] w-full flex flex-col justify-center items-center relative text-[#fff]">
     <h1 class="text-4xl uppercase text-center font-semibold mb-14">customize</h1>
     <div class="customize w-xl flex flex-col gap-4 items-center justify-center">
       <form class="customize-img flex flex-col items-center gap-4 w-full">
