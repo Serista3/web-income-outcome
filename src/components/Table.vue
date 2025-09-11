@@ -29,13 +29,12 @@ const closeEditData = function(){
 
 const processEditData = function(){
   currentData.value.map((c, index) => {
-    if(weekDays.value[index] === reCurData.value.weekday) {
+    if(weekDays[index] === reCurData.value.weekday) {
       if(addData.value) modalEditData.value.push(...addData.value)
-      c[weekDays.value[index]][reCurData.value.duringTime] = modalEditData.value
+      c[weekDays[index]][reCurData.value.duringTime] = modalEditData.value
       return c;
     }else return c;
   })
-
   localStorage.setItem('data', JSON.stringify(currentData.value))
   centerDialogVisible.value = false
 }
