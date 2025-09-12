@@ -1,4 +1,4 @@
-# web-รายรับ-จ่าย
+# web รายรับ-จ่าย
 
 This template should help get you started developing with Vue 3 in Vite.
 
